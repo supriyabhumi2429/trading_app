@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/app_scope.dart';
+import '../../app/tabs.dart';
 import '../../app/theme.dart';
 import '../../core/formatters.dart';
 import '../../core/money.dart';
@@ -71,6 +72,14 @@ class OrderConfirmationScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             FilledButton(
+              onPressed: () {
+                deps.tab.value = AppTab.holdings;
+                Navigator.of(context).popUntil((route) => route.isFirst);
+              },
+              child: const Text('View holdings'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
               child: const Text('Done'),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/holdings/holdings_screen.dart';
 import '../features/markets/markets_screen.dart';
 import '../features/watchlist/watchlist_screen.dart';
 import 'app_scope.dart';
@@ -12,6 +13,7 @@ class HomeShell extends StatelessWidget {
   static const _screens = <Widget>[
     WatchlistScreen(),
     MarketsScreen(),
+    HoldingsScreen(),
   ];
 
   static const _destinations = <NavigationDestination>[
@@ -23,6 +25,11 @@ class HomeShell extends StatelessWidget {
     NavigationDestination(
       icon: Icon(Icons.show_chart),
       label: 'Markets',
+    ),
+    NavigationDestination(
+      icon: Icon(Icons.pie_chart_outline),
+      selectedIcon: Icon(Icons.pie_chart),
+      label: 'Holdings',
     ),
   ];
 
