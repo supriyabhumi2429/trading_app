@@ -4,6 +4,7 @@ import '../../app/app_scope.dart';
 import '../../app/theme.dart';
 import '../../core/stocks.dart';
 import '../../widgets/quote_row.dart';
+import '../ticket/order_ticket_screen.dart';
 import 'tick_rate_sheet.dart';
 
 /// Live market overview for all 10 stocks.
@@ -50,6 +51,7 @@ class MarketsScreen extends StatelessWidget {
                 return QuoteRow(
                   key: ValueKey(symbol),
                   symbol: symbol,
+                  onTap: () => OrderTicketScreen.open(context, symbol),
                 );
               },
             ),

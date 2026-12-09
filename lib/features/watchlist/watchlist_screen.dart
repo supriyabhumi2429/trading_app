@@ -6,6 +6,7 @@ import '../../data/models/watchlist.dart';
 import '../../state/watchlist_controller.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/quote_row.dart';
+import '../ticket/order_ticket_screen.dart';
 import 'stock_picker_sheet.dart';
 import 'watchlist_name_dialog.dart';
 
@@ -259,6 +260,7 @@ class _WatchlistList extends StatelessWidget {
           onDismissed: (_) => _remove(context, symbol, index),
           child: QuoteRow(
             symbol: symbol,
+            onTap: () => OrderTicketScreen.open(context, symbol),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
