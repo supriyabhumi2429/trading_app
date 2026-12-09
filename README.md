@@ -8,7 +8,7 @@ market-data feed (no backend).
 Stocks: RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN, ITC, LT, BHARTIARTL,
 AXISBANK.
 
-> **Walkthrough video:** _add your Loom / Drive link here_
+> **Walkthrough video:** https://drive.google.com/file/d/1eqdZFsWHJi45aG6yC6YT2lUGlEWGWumh/view?usp=drive_link
 
 ## Run
 
