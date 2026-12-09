@@ -239,11 +239,9 @@ class _WatchlistList extends StatelessWidget {
     return ReorderableListView.builder(
       buildDefaultDragHandles: false,
       itemCount: watchlist.symbols.length,
-      onReorder: (oldIndex, newIndex) {
-        // ReorderableListView reports the index *before* removal.
-        final target = newIndex > oldIndex ? newIndex - 1 : newIndex;
-        controller.moveSymbol(watchlist.id, oldIndex, target);
-      },
+      // onReorderItem already adjusts newIndex for the removed item.
+      onReorderItem: (oldIndex, newIndex) =>
+          controller.moveSymbol(watchlist.id, oldIndex, newIndex),
       itemBuilder: (context, index) {
         final symbol = watchlist.symbols[index];
         // Keyed by symbol: the row's state (and its price subscription)
