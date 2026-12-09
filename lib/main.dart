@@ -1,7 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-void main() {
-  runApp(const MaterialApp(
-    home: Scaffold(body: Center(child: Text('Mock Trader'))),
-  ));
+import 'app/app.dart';
+import 'app/dependencies.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final deps = await AppDependencies.create();
+  deps.feed.start();
+  runApp(TradingApp(deps: deps));
 }
